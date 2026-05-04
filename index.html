@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expociencias 2026 | Bitácora de Investigación</title>
+    <link rel="stylesheet" href="Sesión7.css">
+</head>
+<body>
+
+<div class="contenedor">
+    <header>
+        <h1>Bitácora de Investigación</h1>
+        <h2>Expociencias 2026</h2>
+        <p>Sistema de registro y recolección de datos en campo.</p>
+    </header>
+
+    <!-- Formulario organizado -->
+    <form id="formularioBitacora" onsubmit="return false;">
+        <div class="fila">
+            <div class="columna">
+                <label for="equipo">Proyecto / Equipo *</label>
+                <input type="text" id="equipo" placeholder="Ej. BioBag, El Casuario...">
+            </div>
+            <div class="columna">
+                <label for="responsable">Responsable del registro *</label>
+                <input type="text" id="responsable" placeholder="Tu nombre completo">
+            </div>
+        </div>
+
+        <div class="fila">
+            <div class="columna">
+                <label for="fecha">Fecha de observación *</label>
+                <input type="date" id="fecha">
+            </div>
+            <div class="columna">
+                <label for="lugar">Lugar / Stand</label>
+                <input type="text" id="lugar" placeholder="Ej. Stand F-34, Patio central...">
+            </div>
+        </div>
+
+        <div class="grupo">
+            <label for="variable">Variable o aspecto a observar</label>
+            <input type="text" id="variable" placeholder="Ej. Materiales sostenibles, comprensión ecológica...">
+        </div>
+
+        <div class="grupo">
+            <label for="hallazgo">Hallazgos Principales *</label>
+            <textarea id="hallazgo" rows="3" placeholder="Describe los descubrimientos o datos relevantes que observaste..."></textarea>
+        </div>
+
+        <div class="grupo">
+            <label for="observaciones">Observaciones adicionales</label>
+            <textarea id="observaciones" rows="3" placeholder="Relación con tu marco teórico, dudas o notas extra..."></textarea>
+        </div>
+
+        <div class="botones">
+            <button id="btnGuardar" class="btn-guardar">Guardar Registro</button>
+            <button id="btnConsultar" class="btn-consultar">Ver Historial</button>
+        </div>
+    </form>
+
+    <!-- Aquí aparecerán los datos en forma de tarjetas -->
+    <div id="salida" class="resultados-grid"></div>
+</div>
+
+<!-- Reemplaza desde la línea 67 hasta la 97 con esto -->
+<script type="module">
+  // 1. Importamos TODAS las herramientas necesarias (te faltaba Firestore)
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.1/firebase-app.js";
+  import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.12.1/firebase-firestore.js";
+
+  // 2. Tu nueva configuración de Firebase
+  const firebaseConfig = {
+    apiKey: "AIzaSyDqASyoBn0jMivw7F6EEbWBgIudwYah_D0",
+    authDomain: "proyecto-final-8528b.firebaseapp.com",
+    projectId: "proyecto-final-8528b",
+    storageBucket: "proyecto-final-8528b.firebasestorage.app",
+    messagingSenderId: "775051006440",
+    appId: "1:775051006440:web:8ac7f86dfc887494b8d45d"
+  };
+
+  // 3. Inicializamos
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // 4. Compartimos las herramientas con tu archivo script.js
+  // IMPORTANTE: Esto debe ir aquí adentro para que funcione
+  window.db = db;
+  window.collection = collection;
+  window.addDoc = addDoc;
+  window.getDocs = getDocs;
+</script>
+
+
+<script src="script.js"></script>
+</body>
+</html>
